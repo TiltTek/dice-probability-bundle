@@ -1,8 +1,21 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/dice-probability-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.3-alpha - 2026-12-01
+
+### Security
+
+- Requires `tilttek/dice-bundle` 0.2.4-alpha, which refuses a `twig/twig` older than 3.31.1, whose sandbox checks the
+  policy in more places; earlier versions are no longer accepted.
+- The key of the computation rate limit is a digest of the client network under a key that HKDF-SHA256 derives from
+  `kernel.secret` with the label `ComputationThrottle::KEY_USAGE` (`tilttek_dice_probability.computation_limit`), no
+  longer under `kernel.secret` itself: a digest that another use of the application's secret makes never names a
+  limiter. The counts kept before the update start again from zero.
 
 ## 0.1.2-alpha - 2026-11-25
 

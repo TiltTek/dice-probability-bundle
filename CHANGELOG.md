@@ -6,6 +6,35 @@ All notable changes to `tilttek/dice-probability-bundle` will be documented in t
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Added
+
+- `DiceStatistics::duels()` and `combinations()`, and the Twig functions `tilttek_dice_duels()` and
+  `tilttek_dice_combinations()`: named expressions rolled two by two, and the combinations of faces behind a total. A
+  total of more combinations than `max_outcomes` is refused with `TooManyCombinations`, its reason
+  `refusal.combinations` translated.
+
+### Changed
+
+- The development requirements take `phil/ux-kit-bundle`, the new name of `phil/ux-kit`, which the suggestions name too.
+- Accepts `tilttek/dice-probability` 0.2, the minor version its main branch opens, as well as 0.1.4.
+
+### Security
+
+- Refuses `symfony/ux-twig-component` before 3.9.1 when installed: the security release of Symfony UX of 2026-12-16
+  pairs it with the patched `symfony/ux-live-component`, which requires it, and earlier versions are no longer accepted.
+  `symfony/ux-twig-component` has no advisory of its own; the advisories of `symfony/ux-live-component` it goes with:
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` and
+  `CVE-2026-153407`.
+- Refuses `symfony/http-foundation` before 8.2.2 when installed: the package runs it when the application has it, and
+  the security releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer
+  accepted. The advisories fixed: `symfony/http-foundation` `CVE-2026-149603` (high), `CVE-2026-149628` (high),
+  `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` and
+  `CVE-2026-150267`.
+- Requires `phil/rate-limit` 0.1.3-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `tilttek/dice-bundle` 0.3.0-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.5-alpha - 2026-12-16
 
 ### Security

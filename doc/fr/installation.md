@@ -1,9 +1,9 @@
-<!-- phil-dev source-sha256=caa02240311011c143c2c0f573030c0db4e1d7da0fe24e46eca881fa9e529a44 -->
+<!-- phil-dev source-sha256=37bcd30cd4038c3e3ceccfb3d03100f1f9abc23bbda7c4d493c1e28d9f7087c1 -->
 # Installation
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, Symfony 8.2, `tilttek/dice-probability` et `tilttek/dice-bundle`, dont le `DiceRoller` lit les
+PHP 8.5 ou plus récent, Symfony 8.2.2, `tilttek/dice-probability` et `tilttek/dice-bundle`, dont le `DiceRoller` lit les
 expressions avec les notations, les limites et les dés personnalisés de l'application. Twig, le traducteur et Symfony
 UX sont facultatifs :
 
@@ -45,7 +45,7 @@ Le tableau, le graphique et le composant sont dessinés avec des recettes du kit
 installe dans l'application, rien n'étant produit depuis `vendor/` :
 
 ```sh
-php bin/console ux:install alert card chart field input radio-group table --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install alert card chart field input radio-group table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Les recettes deviennent les composants propres de l'application, mis en forme par phil-ux, la feuille de style de

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1303b7cb4408544eb87da46904c36a1a961d890e7efc4429e5a717ed86be529a -->
+<!-- phil-dev source-sha256=7af573e4f1432126295174d87c9b1525fafdaeffe0af1563fc25eba2667c952a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,38 @@
 Tous les changements notables de `tilttek/dice-probability-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `DiceStatistics::duels()` et `combinations()`, et les fonctions Twig `tilttek_dice_duels()` et
+  `tilttek_dice_combinations()` : des expressions nommées lancées deux à deux, et les combinaisons de faces derrière un
+  total. Un total de plus de combinaisons que `max_outcomes` est refusé avec `TooManyCombinations`, sa raison
+  `refusal.combinations` traduite.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+- Accepte `tilttek/dice-probability` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.4.
+
+### Sécurité
+
+- Refuse `symfony/ux-twig-component` avant la 3.9.1 quand il est installé : la version de sécurité de Symfony UX du
+  2026-12-16 l'associe au `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus
+  acceptées. `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il
+  accompagne : `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`,
+  `CVE-2026-152734` et `CVE-2026-153407`.
+- Refuse `symfony/http-foundation` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand
+  l'application l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions
+  antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603` (élevé),
+  `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` et `CVE-2026-150267`.
+- Exige `phil/rate-limit` 0.1.3-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `tilttek/dice-bundle` 0.3.0-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.5-alpha - 2026-12-16
 

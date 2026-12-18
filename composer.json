@@ -21,15 +21,15 @@
     "homepage": "https://ph-il.ca",
     "require": {
         "php": ">=8.5",
-        "phil/rate-limit": "^0.1.1@dev",
+        "phil/rate-limit": "^0.1.3@dev",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2",
         "tilttek/dice": "^0.3@dev",
-        "tilttek/dice-bundle": "^0.2.4@dev",
-        "tilttek/dice-probability": "^0.1.4@dev"
+        "tilttek/dice-bundle": "^0.3@dev",
+        "tilttek/dice-probability": "^0.1.4@dev || ^0.2@dev"
     },
     "require-dev": {
-        "phil/ux-kit": ">=0.1.0-alpha <1.0",
+        "phil/ux-kit-bundle": ">=0.1.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
         "symfony/cache": "^8.2.2",
         "symfony/event-dispatcher": "^8.2",
@@ -43,18 +43,19 @@
         "symfony/twig-bridge": "^8.2",
         "symfony/twig-bundle": "^8.2",
         "symfony/ux-live-component": "^3.9.1",
-        "symfony/ux-twig-component": "^3.9",
+        "symfony/ux-twig-component": "^3.9.1",
         "symfony/yaml": "^8.2",
         "twig/twig": "^3.31.1"
     },
     "conflict": {
+        "symfony/http-foundation": "<8.2.2",
         "symfony/ux-live-component": "<3.9.1",
-        "symfony/ux-twig-component": "<3.9",
+        "symfony/ux-twig-component": "<3.9.1",
         "twig/twig": "<3.31.1"
     },
     "suggest": {
         "ext-gmp": "To write the long fractions of the probabilities in their lowest terms",
-        "phil/ux-kit": "For the recipes the table, the chart and the component are drawn with, installed by the Symfony UX Toolkit",
+        "phil/ux-kit-bundle": "For the recipes the table, the chart and the component are drawn with, installed by the Symfony UX Toolkit",
         "symfony/rate-limiter": "For the rate limit of <twig:TilttekDiceProbability:Distribution>, on by default: required with symfony/ux-live-component unless \"rate_limit.enabled\" is false",
         "symfony/translation": "To translate the words of the table, the chart and the component",
         "symfony/twig-bundle": "For the Twig functions and the table and chart of the probabilities, with symfony/ux-twig-component",
@@ -74,7 +75,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

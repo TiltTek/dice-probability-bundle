@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7af573e4f1432126295174d87c9b1525fafdaeffe0af1563fc25eba2667c952a -->
+<!-- phil-dev source-sha256=2fbb0416c98b6fb6c3470c83bc3f0ae88596ec15654c458221479c95c264689f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `tilttek/dice-probability-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Modifié
+
+- L'alerte d'une expression sans probabilités prend la variante `danger` du nouvel `Alert` de `phil/ux-kit-bundle`, qui
+  remplace `destructive` ; elle n'a plus de rôle `status` à elle, puisque la région des résultats l'annonce déjà.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
+- Exige `tilttek/dice-bundle` 0.3.1-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.2.0-alpha - 2026-12-18
 
